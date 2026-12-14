@@ -1,1 +1,67 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020"><title>EdgeBoard — Sports Betting Intelligence</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="logo">E</div><div><strong>EDGEBOARD</strong><small>SPORTS BETTING INTELLIGENCE</small></div></div>
+    <div class="top-actions"><span id="feedStatus" class="status"><i></i> Checking feed</span><button class="icon-btn" id="refreshBtn" aria-label="Refresh odds">↻</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">YOUR BETTING COMMAND CENTER</p><h1>Find the edge.<br><span>Respect the risk.</span></h1><p class="sub">Compare real sportsbook prices, inspect player markets, and track every play with disciplined 1-unit sizing.</p></div>
+      <div class="hero-stat"><span>STANDARD UNIT</span><strong>1.0u</strong><small>Fixed stake discipline</small></div>
+    </section>
+    <section id="setupNotice" class="notice hidden"><strong>Connect real odds</strong><p>Add your Odds API key to the server environment as <code>ODDS_API_KEY</code>, then restart the app. No sample or invented lines are shown.</p><a href="https://the-odds-api.com/" target="_blank" rel="noreferrer">Get an API key ↗</a></section>
+    <nav class="tabs">
+      <button class="tab active" data-tab="board">Odds board</button><button class="tab" data-tab="props">Player props</button><button class="tab" data-tab="parlay">Parlay lab</button><button class="tab" data-tab="tracker">Unit tracker</button>
+    </nav>
+    <section id="board" class="panel">
+      <div class="section-head"><div><p class="eyebrow">LIVE & UPCOMING</p><h2>Market board</h2></div><span class="muted" id="updatedAt">Not loaded</span></div>
+      <div class="filters">
+        <label>SPORT<select id="sport"><option>NBA</option><option>NFL</option><option>NHL</option><option>MLB</option><option>Soccer</option></select></label>
+        <label>MARKET<select id="market"><option value="h2h">Moneyline</option><option value="spreads">Spread</option><option value="totals">Total</option></select></label>
+        <label>BOOK REGION<select id="region"><option value="us,us2">US + US2</option><option value="us">US</option><option value="us2">US2</option></select></label>
+        <button class="primary" id="loadOdds">Load real odds</button>
+      </div>
+      <div id="oddsMeta" class="meta-line"></div>
+      <div id="games" class="games empty"><div class="empty-icon">⌁</div><strong>Odds board waiting</strong><p>Connect your data key and load a league to see verified prices.</p></div>
+    </section>
+    <section id="props" class="panel hidden">
+      <div class="section-head"><div><p class="eyebrow">EVENT-LEVEL MARKETS</p><h2>Player props</h2></div></div>
+      <div class="filters">
+        <label>SPORT<select id="propSport"><option>NBA</option><option>NFL</option><option>NHL</option><option>MLB</option><option>Soccer</option></select></label>
+        <label>EVENT<select id="eventSelect"><option value="">Load odds board first</option></select></label>
+        <label>MARKET KEYS<input id="propMarkets" value="player_points,player_rebounds,player_assists" aria-label="Player prop market keys"></label>
+        <button class="primary" id="loadProps">Load props</button>
+      </div>
+      <p class="hint">Player props are requested for one event at a time. Available market keys vary by league and book; unsupported markets may return no offers.</p>
+      <div id="propsResult" class="games empty"><strong>Select an event</strong><p>Load the main odds board, then choose a matchup.</p></div>
+    </section>
+    <section id="parlay" class="panel hidden">
+      <div class="section-head"><div><p class="eyebrow">BUILD & CHECK</p><h2>Parlay lab</h2></div><span class="pill">Estimates only</span></div>
+      <p class="hint">Add selections from verified prices you see on the odds board. Correlated same-game legs are not automatically priced as a same-game parlay.</p>
+      <div class="parlay-layout"><div><div id="legs" class="legs"><p class="muted">No legs added yet. Use “Add to parlay” on a market outcome.</p></div><button class="ghost" id="clearLegs">Clear selections</button></div><aside class="calc"><label>STAKE (UNITS)<input id="stake" type="number" min="0.1" step="0.1" value="1"></label><div class="calc-row"><span>Combined decimal odds</span><strong id="combined">—</strong></div><div class="calc-row"><span>Potential profit</span><strong id="profit">—</strong></div><div class="calc-row"><span>Potential return</span><strong id="payout">—</strong></div><small>Assumes independent legs. Actual book pricing and settlement rules may differ.</small></aside></div>
+    </section>
+    <section id="tracker" class="panel hidden">
+      <div class="section-head"><div><p class="eyebrow">DISCIPLINE FIRST</p><h2>1-unit tracker</h2></div></div>
+      <div class="tracker-form">
+        <label>BET DESCRIPTION<input id="betName" placeholder="e.g. Team/player + market"></label>
+        <label>ODDS (AMERICAN)<input id="betOdds" type="number" placeholder="-110"></label>
+        <label>RESULT<select id="betResult"><option value="pending">Pending</option><option value="win">Win</option><option value="loss">Loss</option><option value="push">Push</option></select></label>
+        <button class="primary" id="addBet">Log 1-unit bet</button>
+      </div>
+      <div class="stats"><div><span>RECORD</span><strong id="record">0–0–0</strong></div><div><span>NET UNITS</span><strong id="net">0.00u</strong></div><div><span>RISKED</span><strong id="risked">0.00u</strong></div></div>
+      <div id="betRows" class="bet-rows"><p class="muted">No bets logged in this session.</p></div>
+      <p class="hint">Tracker data stays in this browser session and clears when the page is refreshed. Export/save persistence is not enabled in this starter build.</p>
+    </section>
+    <section class="disclaimer"><strong>Responsible betting</strong><p>No pick is a lock. Confidence is not a probability guarantee. Check local laws, confirm the line in your sportsbook before placing a wager, and never chase losses. This tool does not place bets.</p></section>
+  </main>
+  <footer>EDGEBOARD <span>REAL DATA WHEN CONNECTED · NO FABRICATED ODDS</span></footer>
+</div>
+<script src="/app.js"></script>
+</body></html>
